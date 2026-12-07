@@ -1,0 +1,17 @@
+---
+name: Require CI jobs to pass
+description: Require every dependency of the final CI job to succeed
+inputs:
+  jobs:
+    description: JSON object produced by toJSON(needs) in the caller
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Check required jobs
+      shell: bash
+      env:
+        JOBS: ${{ inputs.jobs }}
+      run: |
+        jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$JOBS"
+        jq -e 'type == "object" and length > 0 and all(.[]; .result == "success")' <<< "$JOBS" > /dev/null
