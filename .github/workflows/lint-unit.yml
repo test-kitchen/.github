@@ -21,9 +21,8 @@ name: Lint & Unit test
         default: "cookstyle"
       ruby_versions:
         description: >-
-          JSON array of Ruby versions to run the unit tests against. Callers
-          whose supported Ruby range differs from the default can narrow or
-          extend it, for example a gem that has dropped an end-of-life Ruby.
+          JSON array of Ruby versions for unit tests. Cookstyle runs on the
+          first version in the array.
         type: string
         required: false
         default: '["3.4", "4.0"]'
@@ -49,7 +48,7 @@ jobs:
         if: steps.check.outputs.gemfile == 'true'
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: ${{ fromJSON(inputs.ruby_versions)[0] }}
           bundler-cache: true
       - uses: r7kamura/rubocop-problem-matchers-action@v1
         if: steps.check.outputs.gemfile == 'true'
