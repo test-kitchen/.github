@@ -14,4 +14,6 @@ runs:
         JOBS: ${{ inputs.jobs }}
       run: |
         jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$JOBS"
-        jq -e 'type == "object" and length > 0 and all(.[]; .result == "success")' <<< "$JOBS" > /dev/null
+        jq -e '
+          type == "object" and length > 0 and all(.[]; .result == "success")
+        ' <<< "$JOBS" > /dev/null
