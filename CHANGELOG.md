@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/test-kitchen/.github/compare/v0.2.4...v0.2.5) (2026-12-07)
+
+
+### Bug Fixes
+
+* pin Cookstyle to Ruby 4.0 ([d682ef1](https://github.com/test-kitchen/.github/commit/d682ef1d1e05ff80a17775e8503fb59dba17d84b))
+
 ## [0.2.4](https://github.com/test-kitchen/.github/compare/v0.2.3...v0.2.4) (2025-08-15)
 
 
